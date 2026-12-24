@@ -1,0 +1,20 @@
+function(eccsv_add_test)
+    cmake_parse_arguments(ARG "" "NAME" "SOURCES;LABELS" ${ARGN})
+
+    set(target_name "test_${ARG_NAME}")
+    add_executable(${target_name} ${ARG_SOURCES} src/utils/eassert.h src/utils/eassert.c)
+    target_link_libraries(${target_name} PRIVATE eccsv::eccsv)
+
+    add_test(NAME ${ARG_NAME} COMMAND ${target_name})
+    set_tests_properties(${ARG_NAME} PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endfunction()
+
+eccsv_add_test(NAME bom SOURCES src/bom.c)
+eccsv_add_test(NAME carriage_return SOURCES src/carriage_return.c)
+eccsv_add_test(NAME empty_cell SOURCES src/empty_cell.c)
+eccsv_add_test(NAME empty_rows SOURCES src/empty_rows.c)
+eccsv_add_test(NAME linefeed SOURCES src/linefeed.c)
+eccsv_add_test(NAME simple_csv SOURCES src/simple_csv.c)
+eccsv_add_test(NAME sq_semicolon SOURCES src/sq_semicolon.c)
+eccsv_add_test(NAME uneven_rows SOURCES src/uneven_rows.c)
+eccsv_add_test(NAME whitespace SOURCES src/whitespace.c)
