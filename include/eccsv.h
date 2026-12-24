@@ -107,9 +107,15 @@ typedef uint32_t CSV_ErrorCode;
  */
 typedef struct sCSV_Reader CSV_Reader;
 
+/**
+ * @short A struct that represents a row from a CSV_Reader
+ */
 typedef struct sCSV_Row {
+    // The row's number (starts from zero)
     int64_t num;
+    // The number of cells the row has
     size_t len;
+    // don't touch this.
     void* internal;
 } CSV_Row;
 
