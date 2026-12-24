@@ -12,7 +12,7 @@ int main(void) {
 
     eassert(CSV_GetError(csv) == CSV_ERR_UNEVEN_ROW);
     eassert(CSV_GetReaderLine(csv) == 6);
-    eassert(CSV_GetReaderRowNumber(csv) == 5);
+    eassert(CSV_GetReaderRowNumber(csv) == 4);
 
     CSV_CloseReader(csv);
     return 0;

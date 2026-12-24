@@ -106,7 +106,7 @@ CSV_Reader* CSV_ReadFile(const char* path, uint32_t flags) {
 
 CSV_Reader* CSV_ReadFileWithAlloc(const char* path, uint32_t flags, CSV_Allocator* alloc) {
     if (!path) return NULL;
-    if (!validate_allocator(alloc)) return NULL;
+    if (alloc && !validate_allocator(alloc)) return NULL;
 
     CSV_Allocator actual_alloc = alloc ? *alloc : libc_allocator;
 
@@ -132,7 +132,7 @@ CSV_Reader* CSV_ReadStream(CSV_InStream* stream, uint32_t flags) {
 
 CSV_Reader* CSV_ReadStreamWithAlloc(CSV_InStream* stream, uint32_t flags, CSV_Allocator* alloc) {
     if (!stream) return NULL;
-    if (!validate_allocator(alloc)) return NULL;
+    if (alloc && !validate_allocator(alloc)) return NULL;
     if (!validate_stream(stream)) return NULL;
 
     CSV_Reader* reader = reader_new(flags, alloc);

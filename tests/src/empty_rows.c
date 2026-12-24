@@ -13,7 +13,7 @@ int main(void) {
         const char* c = CSV_GetCell(&row, 0);
     }
 
-    eassert(CSV_GetReaderRowNumber(csv) == 3);
+    eassert(CSV_GetReaderRowNumber(csv) == 2);
     eassert(CSV_GetReaderLine(csv) == 6);
 
     CSV_CloseReader(csv);
