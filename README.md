@@ -68,4 +68,4 @@ Combine with `|`. Pass `0` for the default behavior.
 
 ## API reference
 
-The full documentation is in the comments of [`eccsv.h`](eccsv.h).
+The full documentation is in the comments of [`eccsv.h`](include/eccsv.h).
