@@ -13,7 +13,6 @@ A small C library for reading csv files
 * Error codes and descriptions alongside position information
 * RFC 4180 behavior by default with several options to support non-standard files
 * Custom stream and/or allocator support
-* 
 
 ## Installation
 
